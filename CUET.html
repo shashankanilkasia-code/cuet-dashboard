@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CUET Prep — My Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ─── CSS Variables ─── */
+:root {
+  --bg:          #f5f4f0;
+  --bg2:         #edecea;
+  --card:        #ffffff;
+  --card2:       #f9f8f6;
+  --border:      #e2e0da;
+  --text:        #1a1917;
+  --text2:       #6b6860;
+  --text3:       #9e9b94;
+  --accent:      #3b6fd4;
+  --accent-light:#dce8fb;
+  --accent2:     #e07b39;
+  --accent2-light:#fdebd9;
+  --green:       #2e8b6a;
+  --green-light: #d3f0e7;
+  --red:         #d04040;
+  --red-light:   #fde8e8;
+  --yellow:      #c4980a;
+  --yellow-light:#fdf3d0;
+  --shadow:      0 2px 12px rgba(0,0,0,0.07);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.11);
+  --radius:      14px;
+  --radius-sm:   8px;
+  --font-head:   'Lora', Georgia, serif;
+  --font-body:   'DM Sans', sans-serif;
+  --transition:  0.22s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:          #14131f;
+  --bg2:         #1c1b2a;
+  --card:        #212030;
+  --card2:       #26253a;
+  --border:      #312f46;
+  --text:        #e8e6f0;
+  --text2:       #9b98b0;
+  --text3:       #5e5c72;
+  --accent:      #6b93e8;
+  --accent-light:#1e2d4d;
+  --accent2:     #e8924a;
+  --accent2-light:#3a2212;
+  --green:       #44b88c;
+  --green-light: #12352a;
+  --red:         #e06060;
+  --red-light:   #3a1212;
+  --yellow:      #e8c040;
+  --yellow-light:#302810;
+  --shadow:      0 2px 12px rgba(0,0,0,0.3);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.45);
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+
+/* ─── Background texture ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, var(--border) 27px, var(--border) 28px),
+    repeating-linear-gradient(90deg, transparent, transparent 27px, var(--border) 27px, var(--border) 28px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Layout ─── */
+.app-wrap { position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; padding: 0 18px 60px; }
+
+/* ─── Header ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 18px;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left h1 {
+  font-family: var(--font-head);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.header-left h1 span { color: var(--accent); }
+.header-left p { font-size: 0.83rem; color: var(--text3); margin-top: 3px; letter-spacing: 0.02em; }
+.header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px; border: none;
+  font-size: 0.82rem; font-weight: 500; transition: all var(--transition);
+}
+.btn-ghost {
+  background: transparent; color: var(--text2); border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { background: var(--card); color: var(--text); border-color: var(--text3); }
+.btn-accent {
+  background: var(--accent); color: #fff;
+}
+.btn-accent:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-sm { padding: 5px 11px; font-size: 0.78rem; }
+
+/* ─── Dark Mode Toggle ─── */
+.dark-toggle {
+  width: 44px; height: 24px;
+  background: var(--border); border: none;
+  border-radius: 100px; position: relative;
+  transition: background var(--transition);
+  cursor: pointer; flex-shrink: 0;
+}
+.dark-toggle.active { background: var(--accent); }
+.dark-toggle::after {
+  content: ''; position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  background: #fff; border-radius: 50%;
+  transition: transform var(--transition);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.dark-toggle.active::after { transform: translateX(20px); }
+.toggle-label { font-size: 0.78rem; color: var(--text3); }
+
+/* ─── Quote Banner ─── */
+.quote-banner {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.quote-banner span.q-icon { font-size: 1.1rem; }
+.quote-banner p { font-size: 0.84rem; color: var(--accent); font-style: italic; flex: 1; }
+.quote-banner .q-refresh {
+  background: none; border: none; color: var(--accent); font-size: 0.85rem;
+  opacity: 0.6; padding: 2px 5px; border-radius: 4px; transition: opacity 0.2s;
+}
+.quote-banner .q-refresh:hover { opacity: 1; }
+
+/* ─── Stats Row ─── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-card .stat-label { font-size: 0.76rem; color: var(--text3); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+.stat-card .stat-value { font-size: 1.8rem; font-family: var(--font-head); font-weight: 600; color: var(--text); margin: 4px 0 2px; }
+.stat-card .stat-sub { font-size: 0.78rem; color: var(--text2); }
+.stat-accent { border-top: 3px solid var(--accent); }
+.stat-green  { border-top: 3px solid var(--green); }
+.stat-orange { border-top: 3px solid var(--accent2); }
+.stat-yellow { border-top: 3px solid var(--yellow); }
+
+/* ─── Progress Bar ─── */
+.progress-bar-wrap { background: var(--bg2); border-radius: 100px; height: 7px; overflow: hidden; margin-top: 8px; }
+.progress-bar-fill { height: 100%; border-radius: 100px; background: var(--accent); transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.progress-bar-fill.green { background: var(--green); }
+
+/* ─── Main Grid ─── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+/* ─── Section Heading ─── */
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+}
+.sec-head h2 {
+  font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-head h2 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.sec-head .sec-meta { font-size: 0.77rem; color: var(--text3); }
+
+/* ─── Timetable ─── */
+.timetable-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.time-block {
+  display: flex;
+  align-items: flex-start;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  transition: background var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+.time-block:last-child { border-bottom: none; }
+.time-block:hover { background: var(--card2); }
+.time-block.completed { opacity: 0.58; }
+.time-block.completed .tb-title { text-decoration: line-through; color: var(--text3); }
+.time-block.active-now { background: var(--accent-light); }
+.time-block.active-now .tb-time { color: var(--accent); font-weight: 600; }
+.active-indicator {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--accent); border-radius: 0 2px 2px 0;
+}
+
+.tb-check {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--border); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; transition: all var(--transition);
+  cursor: pointer;
+}
+.tb-check.checked { background: var(--green); border-color: var(--green); }
+.tb-check.checked::after { content: '✓'; color: #fff; font-size: 0.7rem; font-weight: 700; }
+
+.tb-time { font-size: 0.75rem; color: var(--text3); font-weight: 500; white-space: nowrap; min-width: 100px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.tb-body { flex: 1; }
+.tb-title { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+.tb-sub { font-size: 0.76rem; color: var(--text2); margin-top: 2px; }
+.tb-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.04em; padding: 2px 8px; border-radius: 100px;
+  margin-top: 5px; text-transform: uppercase;
+}
+.tag-math    { background: var(--accent-light); color: var(--accent); }
+.tag-physics { background: var(--accent2-light); color: var(--accent2); }
+.tag-chem    { background: var(--green-light); color: var(--green); }
+.tag-eng     { background: var(--yellow-light); color: var(--yellow); }
+.tag-gat     { background: var(--red-light); color: var(--red); }
+.tag-break   { background: var(--bg2); color: var(--text3); }
+.tag-rest    { background: var(--bg2); color: var(--text3); }
+
+.tb-alarm-btn {
+  background: none; border: none; color: var(--text3);
+  font-size: 0.95rem; padding: 4px 6px; border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+  flex-shrink: 0; margin-top: 1px;
+}
+.tb-alarm-btn:hover { color: var(--accent); background: var(--accent-light); }
+.tb-alarm-btn.alarm-on { color: var(--accent); }
+
+/* ─── Sidebar ─── */
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+/* ─── Panel Card ─── */
+.panel {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+}
+
+/* ─── Today's Date ─── */
+.date-panel { text-align: center; padding: 22px 18px; }
+.date-panel .day-name { font-size: 0.78rem; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.date-panel .day-num { font-family: var(--font-head); font-size: 3.2rem; font-weight: 600; color: var(--accent); line-height: 1; margin: 4px 0; }
+.date-panel .month-year { font-size: 0.88rem; color: var(--text2); font-weight: 500; }
+.date-panel .current-time { font-size: 1.05rem; color: var(--text); font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.date-panel .current-slot { font-size: 0.76rem; color: var(--text2); margin-top: 4px; }
+
+/* ─── Progress Panel ─── */
+.prog-subject { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.prog-subj-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.prog-pct { font-size: 0.75rem; color: var(--text3); font-variant-numeric: tabular-nums; }
+.prog-bar { height: 5px; border-radius: 100px; background: var(--bg2); overflow: hidden; margin-top: 3px; }
+.prog-bar-fill { height: 100%; border-radius: 100px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.pb-math    { background: var(--accent); }
+.pb-physics { background: var(--accent2); }
+.pb-chem    { background: var(--green); }
+.pb-eng     { background: var(--yellow); }
+.pb-gat     { background: var(--red); }
+
+/* ─── Weak Topics ─── */
+.weak-topic-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.weak-topic-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 11px;
+  font-size: 0.82rem; transition: background var(--transition);
+}
+.weak-topic-item.resolved { opacity: 0.5; }
+.weak-topic-item.resolved .wt-name { text-decoration: line-through; color: var(--text3); }
+.wt-name { font-weight: 500; color: var(--text); flex: 1; }
+.wt-subject { font-size: 0.7rem; color: var(--text3); margin: 0 8px; }
+.wt-resolve {
+  background: none; border: 1px solid var(--border); color: var(--text3);
+  border-radius: 5px; padding: 2px 7px; font-size: 0.7rem; cursor: pointer;
+  transition: all var(--transition);
+}
+.wt-resolve:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.wt-delete {
+  background: none; border: none; color: var(--text3); padding: 2px 5px;
+  border-radius: 4px; font-size: 0.8rem; transition: color var(--transition);
+}
+.wt-delete:hover { color: var(--red); }
+.add-weak-row {
+  display: flex; gap: 7px; margin-top: 10px;
+}
+.add-weak-row input {
+  flex: 1; padding: 7px 10px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 0.82rem; outline: none;
+  transition: border-color var(--transition);
+}
+.add-weak-row input:focus { border-color: var(--accent); }
+.add-weak-row select {
+  padding: 7px 10px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 0.82rem; outline: none;
+  cursor: pointer;
+}
+
+/* ─── Mock Test Log ─── */
+.mock-log-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+.mock-log-list::-webkit-scrollbar { width: 5px; }
+.mock-log-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+.mock-entry {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 0.82rem; transition: background var(--transition);
+}
+.mock-entry:hover { background: var(--bg2); }
+.mock-score {
+  font-family: var(--font-head); font-size: 1rem; font-weight: 600;
+  color: var(--accent); text-align: right; white-space: nowrap;
+}
+.mock-score.high { color: var(--green); }
+.mock-score.low  { color: var(--red); }
+.mock-date { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
+.mock-title { font-weight: 500; color: var(--text); }
+.mock-note  { font-size: 0.73rem; color: var(--text2); margin-top: 2px; }
+.mock-del { grid-column: 3; align-self: center; }
+
+.add-mock-form { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.add-mock-form input, .add-mock-form textarea {
+  padding: 7px 10px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 0.82rem; outline: none;
+  transition: border-color var(--transition); resize: none;
+}
+.add-mock-form input:focus, .add-mock-form textarea:focus { border-color: var(--accent); }
+.mock-row2 { display: flex; gap: 7px; }
+.mock-row2 input { flex: 1; }
+
+/* ─── Notification Toast ─── */
+.toast-container {
+  position: fixed; top: 20px; right: 20px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.toast {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 13px 18px;
+  box-shadow: var(--shadow-lg); pointer-events: all;
+  max-width: 310px; animation: slideIn 0.3s ease forwards;
+  display: flex; gap: 11px; align-items: flex-start;
+}
+.toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast-body p { font-size: 0.83rem; color: var(--text); font-weight: 500; }
+.toast-body span { font-size: 0.75rem; color: var(--text3); }
+.toast-close { margin-left: auto; background: none; border: none; color: var(--text3); font-size: 0.9rem; cursor: pointer; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ─── Section divider label ─── */
+.session-label {
+  padding: 7px 18px 6px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--text3);
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+}
+
+/* ─── Sound toggle ─── */
+.sound-toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--card2); border-bottom: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text2);
+}
+.mini-toggle {
+  width: 34px; height: 18px; background: var(--border); border: none;
+  border-radius: 100px; position: relative; cursor: pointer;
+  transition: background var(--transition); flex-shrink: 0;
+}
+.mini-toggle.active { background: var(--green); }
+.mini-toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; background: #fff; border-radius: 50%;
+  transition: transform var(--transition);
+}
+.mini-toggle.active::after { transform: translateX(16px); }
+
+/* ─── Empty state ─── */
+.empty-state { text-align: center; padding: 24px 16px; color: var(--text3); font-size: 0.83rem; }
+.empty-state .em-icon { font-size: 1.8rem; margin-bottom: 8px; }
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .header-left h1 { font-size: 1.3rem; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .tb-time { min-width: 80px; font-size: 0.7rem; }
+  .tb-title { font-size: 0.85rem; }
+}
+
+/* ─── Animate in ─── */
+.fade-up { animation: fadeUp 0.4s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-up:nth-child(2) { animation-delay: 0.10s; }
+.fade-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-up:nth-child(4) { animation-delay: 0.20s; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- ─── Header ─── -->
+  <header class="header fade-up">
+    <div class="header-left">
+      <h1>CUET <span>Prep</span> Dashboard</h1>
+      <p>PCM + English + GAT &nbsp;·&nbsp; NTA CUET 2025</p>
+    </div>
+    <div class="header-right">
+      <span class="toggle-label" id="themeLabel">Light</span>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"></button>
+      <button class="btn btn-ghost btn-sm" id="resetDayBtn">↺ Reset Day</button>
+      <button class="btn btn-accent btn-sm" id="notifBtn">🔔 Enable Alarms</button>
+    </div>
+  </header>
+
+  <!-- ─── Quote ─── -->
+  <div class="quote-banner fade-up">
+    <span class="q-icon">✦</span>
+    <p id="quoteText">Loading quote…</p>
+    <button class="q-refresh" id="quoteRefresh" title="New quote">↻</button>
+  </div>
+
+  <!-- ─── Stats Row ─── -->
+  <div class="stats-row">
+    <div class="stat-card stat-accent fade-up">
+      <div class="stat-label">Today's Progress</div>
+      <div class="stat-value" id="statPct">0%</div>
+      <div class="stat-sub" id="statDone">0 of 9 tasks done</div>
+      <div class="progress-bar-wrap" style="margin-top:10px">
+        <div class="progress-bar-fill" id="statBar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="stat-card stat-green fade-up">
+      <div class="stat-label">Study Hours</div>
+      <div class="stat-value" id="statHours">0h</div>
+      <div class="stat-sub">of 9.75h scheduled</div>
+    </div>
+    <div class="stat-card stat-orange fade-up">
+      <div class="stat-label">Mock Tests</div>
+      <div class="stat-value" id="statMocks">0</div>
+      <div class="stat-sub">logged this week</div>
+    </div>
+    <div class="stat-card stat-yellow fade-up">
+      <div class="stat-label">Weak Topics</div>
+      <div class="stat-value" id="statWeak">0</div>
+      <div class="stat-sub">pending revision</div>
+    </div>
+  </div>
+
+  <!-- ─── Main Grid ─── -->
+  <div class="main-grid">
+
+    <!-- LEFT: Timetable -->
+    <div>
+      <div class="sec-head">
+        <h2><span class="dot"></span> Daily Timetable</h2>
+        <span class="sec-meta" id="dateLabel"></span>
+      </div>
+
+      <div class="timetable-card fade-up">
+        <!-- Sound toggle -->
+        <div class="sound-toggle-row">
+          <span>🔊 Sound alerts for alarms</span>
+          <button class="mini-toggle active" id="soundToggle"></button>
+        </div>
+        <div id="timetableBody"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sidebar -->
+    <div class="sidebar">
+
+      <!-- Date & Time -->
+      <div class="panel date-panel fade-up">
+        <div class="day-name" id="sideDay"></div>
+        <div class="day-num" id="sideDate"></div>
+        <div class="month-year" id="sideMonthYear"></div>
+        <div class="current-time" id="sideTime"></div>
+        <div class="current-slot" id="currentSlotLabel">—</div>
+      </div>
+
+      <!-- Subject Progress -->
+      <div class="panel fade-up">
+        <div class="sec-head" style="margin-bottom:16px">
+          <h2><span class="dot" style="background:var(--green)"></span> Subject Progress</h2>
+          <span class="sec-meta">today</span>
+        </div>
+        <div id="subjectProgress"></div>
+      </div>
+
+      <!-- Weak Topics -->
+      <div class="panel fade-up">
+        <div class="sec-head">
+          <h2><span class="dot" style="background:var(--red)"></span> Weak Topics</h2>
+          <span class="sec-meta" id="weakCount">0 pending</span>
+        </div>
+        <ul class="weak-topic-list" id="weakList"></ul>
+        <div class="add-weak-row">
+          <input type="text" id="weakInput" placeholder="e.g. Electrochemistry…" maxlength="60" />
+          <select id="weakSubject">
+            <option value="Physics">Phy</option>
+            <option value="Chemistry">Chem</option>
+            <option value="Maths">Math</option>
+            <option value="English">Eng</option>
+            <option value="GAT">GAT</option>
+          </select>
+          <button class="btn btn-accent btn-sm" id="addWeakBtn">+</button>
+        </div>
+      </div>
+
+      <!-- Mock Test Log -->
+      <div class="panel fade-up">
+        <div class="sec-head">
+          <h2><span class="dot" style="background:var(--accent2)"></span> Mock Test Log</h2>
+          <span class="sec-meta" id="mockCount">0 entries</span>
+        </div>
+        <div class="mock-log-list" id="mockList"></div>
+        <div class="add-mock-form" id="addMockForm" style="display:none">
+          <input type="text" id="mockTitle" placeholder="Test name / set number…" />
+          <div class="mock-row2">
+            <input type="number" id="mockScore" placeholder="Score (e.g. 142)" min="0" max="200" />
+            <input type="number" id="mockMax" placeholder="Max (e.g. 200)" min="0" max="800" />
+          </div>
+          <textarea id="mockNote" rows="2" placeholder="Notes (weak areas, mistakes)…"></textarea>
+          <button class="btn btn-accent btn-sm" id="saveMockBtn">Save Entry</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="toggleMockForm" style="margin-top:10px; width:100%">＋ Add Mock Test</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ─── DATA ─── */
+const QUOTES = [
+  "Consistency beats intensity. Show up every day.",
+  "CUET is not just an exam — it's a chapter you're writing.",
+  "The score you want tomorrow depends on the work you do today.",
+  "One focused hour beats five distracted ones.",
+  "Solve one more problem. Then rest. Then repeat.",
+  "Your dedication now is your story later.",
+  "Hard work always outperforms talent that doesn't show up.",
+  "Every NCERT line you revise is a question you've answered.",
+  "You're not behind. You're exactly where your effort put you.",
+  "Small steps, every day. That's how mountains are climbed.",
+];
+
+const SCHEDULE = [
+  { session: "Morning",
+    blocks: [
+      { id:"wake",  time:"7:00 – 7:30 AM",   title:"Wake up & Light Exercise", sub:"Stretch, freshen up, hydrate", tag:"break",   tagLabel:"Routine", hours:0.5,   studySubject:null },
+      { id:"math",  time:"7:30 – 9:30 AM",   title:"Mathematics",              sub:"Concept building + Practice problems", tag:"math", tagLabel:"Maths", hours:2, studySubject:"Maths" },
+      { id:"brk1",  time:"9:30 – 10:30 AM",  title:"Break",                    sub:"Breakfast, relax, short walk", tag:"break", tagLabel:"Break", hours:1, studySubject:null },
+    ]
+  },
+  { session: "Late Morning",
+    blocks: [
+      { id:"phy",   time:"10:30 AM – 12:30 PM", title:"Physics",               sub:"Numericals + Concept revision", tag:"physics", tagLabel:"Physics", hours:2, studySubject:"Physics" },
+      { id:"lunch", time:"12:30 – 1:30 PM",     title:"Lunch Break",            sub:"Eat well, short rest", tag:"break", tagLabel:"Break", hours:1, studySubject:null },
+    ]
+  },
+  { session: "Afternoon",
+    blocks: [
+      { id:"chem",  time:"1:30 – 3:30 PM",  title:"Chemistry",                sub:"NCERT reading + Previous Year Questions", tag:"chem", tagLabel:"Chemistry", hours:2, studySubject:"Chemistry" },
+      { id:"brk2",  time:"3:30 – 4:00 PM",  title:"Short Break",              sub:"Snacks, stretch, no screens", tag:"break", tagLabel:"Break", hours:0.5, studySubject:null },
+    ]
+  },
+  { session: "Evening",
+    blocks: [
+      { id:"eng",   time:"4:00 – 5:00 PM",  title:"English",                  sub:"Vocabulary building + Grammar drills", tag:"eng", tagLabel:"English", hours:1, studySubject:"English" },
+      { id:"gat",   time:"5:00 – 6:15 PM",  title:"General Aptitude Test",    sub:"Reasoning + General Knowledge", tag:"gat", tagLabel:"GAT", hours:1.25, studySubject:"GAT" },
+      { id:"rev",   time:"6:15 – 7:30 PM",  title:"Weak Topics Revision",     sub:"Focus on red-flagged topics", tag:"math", tagLabel:"Revision", hours:1.25, studySubject:"Revision" },
+    ]
+  },
+  { session: "Night",
+    blocks: [
+      { id:"din",   time:"7:30 – 10:00 PM", title:"Dinner & Relaxation",      sub:"Family time, light reading, no study stress", tag:"rest", tagLabel:"Rest", hours:2.5, studySubject:null },
+      { id:"mta",   time:"10:00 – 10:30 PM",title:"Mock Test Analysis",       sub:"Review errors, note weak points", tag:"math", tagLabel:"Analysis", hours:0.5, studySubject:"Analysis" },
+      { id:"slp",   time:"10:30 – 11:00 PM",title:"Revision + Sleep Prep",    sub:"Quick notes review, wind down", tag:"rest", tagLabel:"Sleep Prep", hours:0.5, studySubject:null },
+    ]
+  },
+];
+
+// Study-only blocks for hours calculation
+const STUDY_IDS = ["math","phy","chem","eng","gat","rev","mta"];
+const SUBJECT_BLOCKS = {
+  "Maths":    ["math"],
+  "Physics":  ["phy"],
+  "Chemistry":["chem"],
+  "English":  ["eng"],
+  "GAT":      ["gat"],
+};
+
+/* ─── STATE ─── */
+let state = JSON.parse(localStorage.getItem("cuet_state") || "{}");
+// defaults
+state.completed = state.completed || {};
+state.alarms    = state.alarms    || {};
+state.weakTopics = state.weakTopics || [];
+state.mockTests  = state.mockTests  || [];
+state.darkMode   = state.darkMode   !== undefined ? state.darkMode : false;
+state.soundOn    = state.soundOn    !== undefined ? state.soundOn  : true;
+
+function save() { localStorage.setItem("cuet_state", JSON.stringify(state)); }
+
+/* ─── THEME ─── */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.darkMode ? "dark" : "light");
+  const btn = document.getElementById("darkToggle");
+  btn.classList.toggle("active", state.darkMode);
+  document.getElementById("themeLabel").textContent = state.darkMode ? "Dark" : "Light";
+}
+document.getElementById("darkToggle").addEventListener("click", () => {
+  state.darkMode = !state.darkMode; save(); applyTheme();
+});
+applyTheme();
+
+/* ─── QUOTE ─── */
+let qIdx = Math.floor(Math.random() * QUOTES.length);
+function showQuote() {
+  document.getElementById("quoteText").textContent = QUOTES[qIdx];
+}
+document.getElementById("quoteRefresh").addEventListener("click", () => {
+  qIdx = (qIdx + 1) % QUOTES.length; showQuote();
+});
+showQuote();
+
+/* ─── SOUND ─── */
+const soundBtn = document.getElementById("soundToggle");
+soundBtn.classList.toggle("active", state.soundOn);
+soundBtn.addEventListener("click", () => {
+  state.soundOn = !state.soundOn; soundBtn.classList.toggle("active", state.soundOn); save();
+});
+
+function playBeep() {
+  if (!state.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = "sine"; osc.frequency.setValueAtTime(600, ctx.currentTime);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+    osc.start(); osc.stop(ctx.currentTime + 0.8);
+  } catch(e) {}
+}
+
+/* ─── NOTIFICATIONS ─── */
+document.getElementById("notifBtn").addEventListener("click", async () => {
+  if ("Notification" in window) {
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") showToast("🔔", "Alarms enabled!", "You'll get notified before each session.");
+    else showToast("⚠️", "Permission denied", "Enable notifications in browser settings.");
+  } else {
+    showToast("ℹ️", "Not supported", "Your browser doesn't support notifications.");
+  }
+});
+
+function sendNotif(title, body) {
+  if (Notification.permission === "granted") {
+    new Notification(title, { body, icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>📚</text></svg>" });
+  }
+  playBeep();
+  showToast("🔔", title, body);
+}
+
+/* ─── TOAST ─── */
+function showToast(icon, title, sub) {
+  const c = document.getElementById("toastContainer");
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-body"><p>${title}</p><span>${sub}</span></div><button class="toast-close" onclick="this.closest('.toast').remove()">✕</button>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation = "none"; t.style.opacity = "0"; t.style.transform = "translateX(20px)"; t.style.transition = "all 0.3s ease"; setTimeout(() => t.remove(), 300); }, 5000);
+}
+
+/* ─── CURRENT TIME ─── */
+const SLOT_TIMES = {
+  wake: [7,0,  7,30],
+  math: [7,30, 9,30],
+  brk1: [9,30, 10,30],
+  phy:  [10,30,12,30],
+  lunch:[12,30,13,30],
+  chem: [13,30,15,30],
+  brk2: [15,30,16,0],
+  eng:  [16,0, 17,0],
+  gat:  [17,0, 18,15],
+  rev:  [18,15,19,30],
+  din:  [19,30,22,0],
+  mta:  [22,0, 22,30],
+  slp:  [22,30,23,0],
+};
+
+function toMin(h, m) { return h * 60 + m; }
+function currentActiveId() {
+  const now = new Date();
+  const cur = toMin(now.getHours(), now.getMinutes());
+  for (const [id, [sh, sm, eh, em]] of Object.entries(SLOT_TIMES)) {
+    if (cur >= toMin(sh, sm) && cur < toMin(eh, em)) return id;
+  }
+  return null;
+}
+
+function updateClock() {
+  const now = new Date();
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("sideDay").textContent = days[now.getDay()];
+  document.getElementById("sideDate").textContent = String(now.getDate()).padStart(2,"0");
+  document.getElementById("sideMonthYear").textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const ampm = h >= 12 ? "PM" : "AM";
+  const hh = h % 12 || 12;
+  document.getElementById("sideTime").textContent = `${hh}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")} ${ampm}`;
+  document.getElementById("dateLabel").textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  const activeId = currentActiveId();
+  let slotLabel = "No active slot";
+  if (activeId) {
+    const allBlocks = SCHEDULE.flatMap(s => s.blocks);
+    const block = allBlocks.find(b => b.id === activeId);
+    if (block) slotLabel = `Now: ${block.title}`;
+  }
+  document.getElementById("currentSlotLabel").textContent = slotLabel;
+
+  // Highlight active block
+  document.querySelectorAll(".time-block").forEach(el => {
+    el.classList.toggle("active-now", el.dataset.id === activeId);
+  });
+}
+
+/* ─── ALARM CHECKER ─── */
+const alarmFired = {};
+const ALARM_OFFSET_MIN = 5; // notify 5 min before
+function checkAlarms() {
+  const now = new Date();
+  const cur = toMin(now.getHours(), now.getMinutes());
+  for (const [id, [sh, sm]] of Object.entries(SLOT_TIMES)) {
+    if (!state.alarms[id]) continue;
+    const start = toMin(sh, sm);
+    const warnAt = start - ALARM_OFFSET_MIN;
+    const key = `${id}_${now.toDateString()}`;
+    if (cur === warnAt && !alarmFired[key]) {
+      alarmFired[key] = true;
+      const allBlocks = SCHEDULE.flatMap(s => s.blocks);
+      const block = allBlocks.find(b => b.id === id);
+      if (block) sendNotif(`⏰ Starting in 5 min`, `${block.title} · ${block.time}`);
+    }
+    // Also fire at exact start
+    const key2 = `${id}_start_${now.toDateString()}`;
+    if (cur === start && !alarmFired[key2]) {
+      alarmFired[key2] = true;
+      const allBlocks = SCHEDULE.flatMap(s => s.blocks);
+      const block = allBlocks.find(b => b.id === id);
+      if (block) sendNotif(`🚀 Time to start!`, `${block.title}`);
+    }
+  }
+}
+
+/* ─── RENDER TIMETABLE ─── */
+function renderTimetable() {
+  const container = document.getElementById("timetableBody");
+  container.innerHTML = "";
+  SCHEDULE.forEach(section => {
+    const label = document.createElement("div");
+    label.className = "session-label";
+    label.textContent = `— ${section.session} —`;
+    container.appendChild(label);
+
+    section.blocks.forEach(block => {
+      const done = !!state.completed[block.id];
+      const alarmOn = !!state.alarms[block.id];
+      const activeId = currentActiveId();
+
+      const el = document.createElement("div");
+      el.className = `time-block ${done ? "completed" : ""} ${block.id === activeId ? "active-now" : ""}`;
+      el.dataset.id = block.id;
+
+      el.innerHTML = `
+        ${block.id === activeId ? '<span class="active-indicator"></span>' : ''}
+        <div class="tb-check ${done ? "checked" : ""}" data-id="${block.id}"></div>
+        <div class="tb-time">${block.time}</div>
+        <div class="tb-body">
+          <div class="tb-title">${block.title}</div>
+          <div class="tb-sub">${block.sub}</div>
+          <span class="tb-tag tag-${block.tag}">${block.tagLabel}</span>
+        </div>
+        <button class="tb-alarm-btn ${alarmOn ? "alarm-on" : ""}" data-id="${block.id}" title="${alarmOn ? "Alarm on — click to disable" : "Set alarm"}">
+          ${alarmOn ? "🔔" : "🔕"}
+        </button>
+      `;
+
+      // Check toggle
+      el.querySelector(".tb-check").addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.completed[block.id] = !state.completed[block.id];
+        save(); renderAll();
+      });
+
+      // Alarm toggle
+      el.querySelector(".tb-alarm-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.alarms[block.id] = !state.alarms[block.id];
+        save();
+        const wasOn = state.alarms[block.id];
+        showToast(wasOn ? "🔔" : "🔕", wasOn ? "Alarm set" : "Alarm off", `${block.title} · ${block.time}`);
+        renderTimetable();
+      });
+
+      container.appendChild(el);
+    });
+  });
+}
+
+/* ─── RENDER STATS ─── */
+function renderStats() {
+  const studyBlocks = SCHEDULE.flatMap(s => s.blocks).filter(b => STUDY_IDS.includes(b.id));
+  const total = studyBlocks.length;
+  const done = studyBlocks.filter(b => state.completed[b.id]).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const studyHoursTotal = studyBlocks.filter(b => state.completed[b.id]).reduce((a, b) => a + b.hours, 0);
+
+  document.getElementById("statPct").textContent = pct + "%";
+  document.getElementById("statDone").textContent = `${done} of ${total} tasks done`;
+  document.getElementById("statBar").style.width = pct + "%";
+  document.getElementById("statHours").textContent = studyHoursTotal.toFixed(1) + "h";
+  document.getElementById("statMocks").textContent = state.mockTests.length;
+  const weakPending = state.weakTopics.filter(t => !t.resolved).length;
+  document.getElementById("statWeak").textContent = weakPending;
+}
+
+/* ─── RENDER SUBJECT PROGRESS ─── */
+function renderSubjectProgress() {
+  const container = document.getElementById("subjectProgress");
+  container.innerHTML = "";
+  const subjects = [
+    { name: "Maths",     ids: ["math"],       cls: "pb-math" },
+    { name: "Physics",   ids: ["phy"],         cls: "pb-physics" },
+    { name: "Chemistry", ids: ["chem"],        cls: "pb-chem" },
+    { name: "English",   ids: ["eng"],         cls: "pb-eng" },
+    { name: "GAT",       ids: ["gat"],         cls: "pb-gat" },
+  ];
+  subjects.forEach(subj => {
+    const total = subj.ids.length;
+    const done = subj.ids.filter(id => state.completed[id]).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    container.innerHTML += `
+      <div class="prog-subject">
+        <div>
+          <div class="prog-subj-name">${subj.name}</div>
+          <div class="prog-bar" style="width:140px">
+            <div class="prog-bar-fill ${subj.cls}" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="prog-pct">${pct}%</div>
+      </div>
+    `;
+  });
+}
+
+/* ─── RENDER WEAK TOPICS ─── */
+function renderWeakTopics() {
+  const list = document.getElementById("weakList");
+  list.innerHTML = "";
+  const pending = state.weakTopics.filter(t => !t.resolved);
+  const resolved = state.weakTopics.filter(t => t.resolved);
+  const all = [...pending, ...resolved];
+
+  if (all.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="em-icon">🎯</div><p>No weak topics added yet</p></div>`;
+  } else {
+    all.forEach((topic, i) => {
+      const li = document.createElement("li");
+      li.className = `weak-topic-item ${topic.resolved ? "resolved" : ""}`;
+      li.innerHTML = `
+        <span class="wt-name">${topic.name}</span>
+        <span class="wt-subject">${topic.subject}</span>
+        ${!topic.resolved ? `<button class="wt-resolve" data-i="${state.weakTopics.indexOf(topic)}">✓</button>` : '<span style="font-size:0.72rem;color:var(--green)">✓</span>'}
+        <button class="wt-delete" data-i="${state.weakTopics.indexOf(topic)}" title="Remove">×</button>
+      `;
+      li.querySelector(".wt-delete").addEventListener("click", () => {
+        state.weakTopics.splice(state.weakTopics.indexOf(topic), 1); save(); renderAll();
+      });
+      const resolveBtn = li.querySelector(".wt-resolve");
+      if (resolveBtn) resolveBtn.addEventListener("click", () => {
+        state.weakTopics[state.weakTopics.indexOf(topic)].resolved = true; save(); renderAll();
+      });
+      list.appendChild(li);
+    });
+  }
+  const weakPending = state.weakTopics.filter(t => !t.resolved).length;
+  document.getElementById("weakCount").textContent = `${weakPending} pending`;
+}
+
+document.getElementById("addWeakBtn").addEventListener("click", () => {
+  const input = document.getElementById("weakInput");
+  const subj = document.getElementById("weakSubject").value;
+  const name = input.value.trim();
+  if (!name) return;
+  state.weakTopics.push({ name, subject: subj, resolved: false });
+  input.value = ""; save(); renderAll();
+  showToast("📌", "Topic added", `${name} (${subj})`);
+});
+document.getElementById("weakInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("addWeakBtn").click();
+});
+
+/* ─── RENDER MOCK TESTS ─── */
+function renderMockTests() {
+  const list = document.getElementById("mockList");
+  list.innerHTML = "";
+  if (state.mockTests.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="em-icon">📝</div><p>No mock tests logged yet</p></div>`;
+  } else {
+    [...state.mockTests].reverse().forEach((test, ri) => {
+      const i = state.mockTests.length - 1 - ri;
+      const pct = test.max ? Math.round((test.score / test.max) * 100) : null;
+      const scoreClass = pct >= 70 ? "high" : pct < 50 ? "low" : "";
+      const el = document.createElement("div");
+      el.className = "mock-entry";
+      el.innerHTML = `
+        <div>
+          <div class="mock-title">${test.title}</div>
+          ${test.note ? `<div class="mock-note">${test.note}</div>` : ""}
+          <div class="mock-date">${test.date}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="mock-score ${scoreClass}">${test.score}${test.max ? '/'+test.max : ''}</div>
+          ${pct !== null ? `<div style="font-size:0.7rem;color:var(--text3)">${pct}%</div>` : ""}
+          <button style="background:none;border:none;color:var(--text3);font-size:0.75rem;cursor:pointer" data-i="${i}" class="mock-del-btn">✕</button>
+        </div>
+      `;
+      el.querySelector(".mock-del-btn").addEventListener("click", () => {
+        state.mockTests.splice(i, 1); save(); renderAll();
+      });
+      list.appendChild(el);
+    });
+  }
+  document.getElementById("mockCount").textContent = `${state.mockTests.length} entries`;
+}
+
+const toggleMockFormBtn = document.getElementById("toggleMockForm");
+const addMockForm = document.getElementById("addMockForm");
+toggleMockFormBtn.addEventListener("click", () => {
+  const open = addMockForm.style.display !== "none";
+  addMockForm.style.display = open ? "none" : "flex";
+  toggleMockFormBtn.textContent = open ? "＋ Add Mock Test" : "✕ Close";
+});
+
+document.getElementById("saveMockBtn").addEventListener("click", () => {
+  const title = document.getElementById("mockTitle").value.trim();
+  const score = parseInt(document.getElementById("mockScore").value);
+  const max   = parseInt(document.getElementById("mockMax").value) || null;
+  const note  = document.getElementById("mockNote").value.trim();
+  if (!title || isNaN(score)) { showToast("⚠️", "Fill in details", "Test name and score are required."); return; }
+  const now = new Date();
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const date = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  state.mockTests.push({ title, score, max, note, date });
+  document.getElementById("mockTitle").value = "";
+  document.getElementById("mockScore").value = "";
+  document.getElementById("mockMax").value = "";
+  document.getElementById("mockNote").value = "";
+  save(); renderAll();
+  showToast("✅", "Mock test saved!", `${title} — ${score}${max?'/'+max:''}`);
+});
+
+/* ─── RESET DAY ─── */
+document.getElementById("resetDayBtn").addEventListener("click", () => {
+  if (confirm("Reset all completed tasks for today?")) {
+    state.completed = {}; save(); renderAll();
+    showToast("↺", "Day reset", "All tasks marked incomplete.");
+  }
+});
+
+/* ─── RENDER ALL ─── */
+function renderAll() {
+  renderTimetable();
+  renderStats();
+  renderSubjectProgress();
+  renderWeakTopics();
+  renderMockTests();
+}
+
+/* ─── INIT ─── */
+renderAll();
+updateClock();
+setInterval(() => { updateClock(); checkAlarms(); }, 1000);
+</script>
+</body>
+</html>
